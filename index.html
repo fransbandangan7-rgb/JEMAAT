@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Jemaat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<header>
+  <h1>⛪ Data Jemaat <span id="modeTag" style="font-size:.8rem;font-weight:400;opacity:.8"></span></h1>
+  <button id="btnLogout" class="hidden">Keluar</button>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section id="loginView" class="login">
+    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#b94e14" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:block;margin:0 auto 8px"><rect x="4" y="10.5" width="16" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.2" fill="#b94e14"/></svg>
+    <h2 style="text-align:center">Masuk</h2>
+    <div style="margin-top:12px"><label for="email">Email</label><input id="email" type="email" autocomplete="username"></div>
+    <div style="margin-top:12px"><label for="password">Kata sandi</label><input id="password" type="password" autocomplete="current-password"></div>
+    <div class="row"><button id="btnLogin">Masuk</button></div>
+    <p id="loginMsg" class="msg"></p>
+    <p id="hintDemo" class="msg muted hidden">Pratinjau: isi apa saja.</p>
+  </section>
+
+  <!-- APLIKASI -->
+  <div id="appView" class="hidden">
+    <section class="noprint">
+      <div class="head"><h2>🎂 Ulang tahun</h2>
+        <select id="rentang" aria-label="Rentang hari"><option value="0">Minggu ini</option><option value="1">Minggu depan</option></select></div>
+      <p id="bdayRange" class="muted" style="margin:0 0 6px"></p>
+      <ul id="bdayList" class="bday"></ul>
+    </section>
+
+    <section class="noprint">
+      <h2>📊 Ringkasan</h2>
+      <div id="stats"></div>
+    </section>
+
+    <section id="formSection" class="noprint">
+      <h2 id="formTitle">Tambah jemaat</h2>
+      <form id="formJemaat" novalidate>
+        <input type="hidden" id="fId">
+        <div class="grid">
+          <div><label for="fNama">Nama</label><input id="fNama" required></div>
+          <div><label for="fLahir">Tanggal lahir</label><input id="fLahir" type="date" required></div>
+          <div><label for="fJk">Jenis kelamin</label>
+            <select id="fJk"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></div>
+          <div><label for="fHp">No. HP</label><input id="fHp" type="tel"></div>
+          <div><label for="fWilayah">Wilayah</label>
+            <select id="fWilayah"><option value="">Pilih</option><option>Wilayah 1</option><option>Wilayah 2</option><option>Wilayah 3</option><option>Wilayah 4</option><option>Wilayah 5</option><option>Wilayah 6</option><option>Wilayah 7</option><option>Wilayah 8</option><option>Wilayah 9</option><option>Wilayah 10</option></select></div>
+          <div><label for="fAlamat">Alamat</label><input id="fAlamat"></div>
+        </div>
+        <div class="row">
+          <button type="submit" id="btnSave">Simpan</button>
+          <button type="button" class="ghost hidden" id="btnCancel">Batal</button>
+        </div>
+        <p id="formMsg" class="msg"></p>
+      </form>
+    </section>
+
+    <section>
+      <div class="head"><h2>👥 Daftar <span id="count" class="muted"></span></h2><button type="button" id="btnUnduh">Unduh</button></div>
+      <div class="tools noprint">
+        <input id="search" placeholder="Cari..." aria-label="Cari jemaat">
+        <select id="filterWil" aria-label="Filter wilayah"></select>
+        <select id="urut" aria-label="Urutkan"><option value="nama">Nama A-Z</option><option value="muda">Termuda</option><option value="tua">Tertua</option><option value="ultah">Ulang tahun terdekat</option></select>
+      </div>
+      <div id="daftar" class="daftar"></div>
+    </section>
+    <section class="noprint">
+      <h2>🕘 Riwayat</h2>
+      <ul id="riwayat" class="bday"></ul>
+    </section>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="kotak"><p id="modalTeks"></p>
+    <div class="row"><button type="button" id="modalYa">Ya</button><button type="button" id="modalTidak" class="ghost">Batal</button></div></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
